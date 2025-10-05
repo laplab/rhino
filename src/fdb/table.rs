@@ -121,7 +121,7 @@ impl<'a> FdbTable<'a> {
     ) -> Result<Vec<(Vec<FdbValue>, HashMap<String, FdbValue>)>, FdbBindingError> {
         let mut range = match &pk_predicate {
             Predicate::Less(pk) => {
-                let empty_array: [FdbValue; 0] = Default::default();
+                let empty_array: [FdbValue; 0] = [];
                 let start_key = pack_key_in_dir(&self.dir, &empty_array.as_slice());
                 let end_key = pack_key_in_dir(&self.dir, pk);
                 RangeOption {
